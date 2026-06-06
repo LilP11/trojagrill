@@ -1,73 +1,60 @@
-const stats = [
-  { value: "4,5 ★", label: "Google-Bewertung" },
-  { value: "#1", label: "BBQ in Bad Homburg" },
+const highlights = [
+  { value: "4,5", label: "Google-Bewertung" },
   { value: "758+", label: "Bewertungen" },
-  { value: "100%", label: "Kalbfleisch" },
+  { value: "11:00", label: "täglich geöffnet" },
+  { value: "115", label: "Louisenstraße" },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-28 bg-[#0f0f0f]">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Text */}
+    <section id="about" className="bg-stone-950 py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
           <div>
-            <p className="text-[10px] tracking-[0.5em] uppercase text-[#C9A84C] mb-4">
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-300">
               Über uns
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-bold text-[#F0EDE8] mb-6 leading-tight">
-              Tradition trifft
-              <br />
-              <span className="italic text-[#C9A84C]">Leidenschaft</span>
+            <h2 className="mt-5 max-w-3xl font-serif text-4xl font-black leading-tight text-white sm:text-6xl">
+              Türkische Klassiker, frisch vom Grill und ohne Umwege.
             </h2>
-
-            <div className="space-y-4 text-[#F0EDE8]/55 leading-relaxed text-sm sm:text-base">
+            <div className="mt-7 max-w-2xl space-y-5 text-base leading-8 text-stone-300">
               <p>
-                Im Herzen von Bad Homburg, direkt am Rathaus, liegt das Troja Grill —
-                ein Ort, an dem echte türkische Grillkultur auf höchste Qualität trifft.
+                Troja Grill am Rathaus steht für ehrliche Küche im Herzen von Bad Homburg:
+                saftiger Döner, würziger Iskender Kebap, frisch belegte Pide, Falafel und
+                Lahmacun direkt aus der heißen Küche.
               </p>
               <p>
-                Täglich frisches Fleisch, selbst gemachte Soßen und sorgfältig ausgewählte
-                Zutaten sind die Basis unserer Küche. Ob klassischer Döner, knuspriger
-                Lahmacun oder der beliebte Iskender Kebap — jedes Gericht trägt die
-                Handschrift authentischer anatolischer Tradition.
-              </p>
-              <p>
-                Unser freundliches Team begrüßt Sie täglich ab 11:00 Uhr und freut sich
-                auf Ihren Besuch — egal ob zum schnellen Mittagessen oder für einen
-                gemütlichen Abend mit der Familie.
+                Unser Anspruch ist einfach: gute Zutaten, kurze Wartezeiten und Gerichte,
+                die genau dann schmecken, wenn man sie bestellt. Für die Mittagspause, den
+                schnellen Stopp nach Feierabend oder ein entspanntes Essen mit Familie und
+                Freunden.
               </p>
             </div>
-
-            <div className="mt-8 flex items-center gap-4">
+            <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href="#menu"
-                className="px-7 py-3 bg-[#C9A84C] text-[#0D0D0D] font-semibold tracking-[0.2em] uppercase text-xs hover:bg-[#E0BC6A] transition-colors duration-200"
+                className="rounded-full bg-amber-300 px-6 py-3 text-sm font-extrabold uppercase tracking-[0.14em] text-stone-950 transition hover:bg-amber-200"
               >
-                Speisekarte ansehen
+                Zur Speisekarte
               </a>
               <a
                 href="tel:+4961726804191"
-                className="text-xs tracking-[0.2em] uppercase text-[#C9A84C]/70 hover:text-[#C9A84C] transition-colors border-b border-[#C9A84C]/30 pb-0.5"
+                className="rounded-full border border-stone-700 px-6 py-3 text-sm font-bold uppercase tracking-[0.14em] text-stone-100 transition hover:border-amber-300 hover:text-amber-200"
               >
-                Anrufen →
+                Jetzt anrufen
               </a>
             </div>
           </div>
 
-          {/* Stats grid */}
-          <div className="grid grid-cols-2 gap-4">
-            {stats.map(({ value, label }) => (
-              <div
-                key={label}
-                className="border border-[#C9A84C]/15 p-8 text-center hover:border-[#C9A84C]/40 transition-colors duration-200 bg-[#0D0D0D]/60"
-              >
-                <div className="font-serif text-3xl sm:text-4xl font-bold text-[#C9A84C] mb-2">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            {highlights.map(({ value, label }) => (
+              <div key={label} className="rounded-2xl border border-white/10 bg-stone-900 p-6 sm:p-8">
+                <div className="font-serif text-4xl font-black text-amber-300 sm:text-5xl">
                   {value}
                 </div>
-                <div className="text-[10px] tracking-[0.3em] uppercase text-[#F0EDE8]/35">
+                <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-stone-400">
                   {label}
-                </div>
+                </p>
               </div>
             ))}
           </div>

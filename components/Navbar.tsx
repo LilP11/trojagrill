@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useEffect, useState } from "react";
 
 const links = [
   { label: "Über Uns", id: "about" },
@@ -12,78 +13,100 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll);
+    onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#0D0D0D]/95 backdrop-blur-sm border-b border-[#C9A84C]/20 py-3"
-          : "bg-transparent py-5"
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open
+          ? "bg-stone-950/95 py-3 shadow-2xl shadow-black/20 backdrop-blur-md"
+          : "bg-gradient-to-b from-black/60 to-transparent py-5"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <a href="#top" className="font-serif text-2xl font-bold text-[#C9A84C] tracking-wide">
-          Troja Grill
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
+        <a href="#top" className="group flex items-center gap-3" aria-label="Troja Grill Startseite">
+          <span className="grid h-10 w-10 place-items-center rounded-full border border-amber-300/50 bg-amber-300 text-sm font-black text-stone-950 shadow-lg shadow-amber-950/30">
+            TG
+          </span>
+          <span className="leading-tight">
+            <span className="block font-serif text-xl font-bold tracking-wide text-white">
+              Troja Grill
+            </span>
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.28em] text-amber-200/75">
+              am Rathaus
+            </span>
+          </span>
         </a>
 
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden items-center gap-7 md:flex">
           {links.map(({ label, id }) => (
             <a
               key={id}
               href={`#${id}`}
-              className="text-xs tracking-[0.2em] uppercase font-medium text-[#F0EDE8]/60 hover:text-[#C9A84C] transition-colors duration-200"
+              className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-200/70 transition-colors hover:text-amber-200"
             >
               {label}
             </a>
           ))}
           <a
             href="tel:+4961726804191"
-            className="px-5 py-2 border border-[#C9A84C] text-[#C9A84C] text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#C9A84C] hover:text-[#0D0D0D] transition-all duration-200"
+            className="rounded-full bg-amber-300 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-stone-950 transition hover:bg-amber-200"
           >
             Anrufen
           </a>
         </div>
 
-        {/* Mobile toggle */}
         <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden text-[#C9A84C] p-1"
-          aria-label="Menü öffnen"
+          onClick={() => setOpen((value) => !value)}
+          className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-amber-200 md:hidden"
+          aria-label={open ? "Menü schließen" : "Menü öffnen"}
+          aria-expanded={open}
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {open ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
+          <span className="sr-only">{open ? "Menü schließen" : "Menü öffnen"}</span>
+          <span className="relative h-4 w-5">
+            <span
+              className={`absolute left-0 top-0 h-0.5 w-5 bg-current transition ${
+                open ? "translate-y-2 rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`absolute left-0 top-2 h-0.5 w-5 bg-current transition ${
+                open ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`absolute left-0 top-4 h-0.5 w-5 bg-current transition ${
+                open ? "-translate-y-2 -rotate-45" : ""
+              }`}
+            />
+          </span>
         </button>
       </div>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-[#0D0D0D]/98 border-t border-[#C9A84C]/10 px-6 py-6 flex flex-col gap-5">
-          {links.map(({ label, id }) => (
+        <div className="mx-5 mt-4 rounded-2xl border border-white/10 bg-stone-900 p-4 shadow-2xl md:hidden">
+          <div className="flex flex-col gap-2">
+            {links.map(({ label, id }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-4 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-stone-200 transition hover:bg-white/5 hover:text-amber-200"
+              >
+                {label}
+              </a>
+            ))}
             <a
-              key={id}
-              href={`#${id}`}
-              onClick={() => setOpen(false)}
-              className="text-xs tracking-[0.2em] uppercase font-medium text-[#F0EDE8]/60 hover:text-[#C9A84C] transition-colors"
+              href="tel:+4961726804191"
+              className="mt-2 rounded-xl bg-amber-300 px-4 py-3 text-center text-sm font-bold uppercase tracking-[0.14em] text-stone-950"
             >
-              {label}
+              +49 6172 6804191
             </a>
-          ))}
-          <a
-            href="tel:+4961726804191"
-            className="mt-2 text-center px-5 py-3 border border-[#C9A84C] text-[#C9A84C] text-xs tracking-[0.2em] uppercase font-medium"
-          >
-            +49 6172 6804191
-          </a>
+          </div>
         </div>
       )}
     </nav>
